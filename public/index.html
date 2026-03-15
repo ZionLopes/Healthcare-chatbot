@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Chatbot</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="light-mode">
+    <div class="app-container">
+        <aside class="sidebar">
+            <button class="new-chat-btn" onclick="startNewChat()">+ New Conversation</button>
+            <div class="history-label">RECENT HISTORY</div>
+            <div id="history-list" class="history-list"></div>
+        </aside>
+
+        <main class="main-content">
+            <div class="top-nav">
+                <div class="brand">Healthcare Chatbot</div>
+                <div class="nav-controls">
+                    <button id="theme-btn" class="icon-btn" title="Change Atmosphere">🌓</button>
+                    <button id="emergency-btn" class="icon-btn danger" onclick="toggleEmergency()" title="Emergency Contacts">🚨</button>
+                </div>
+            </div>
+
+            <div id="chat-viewport" class="chat-viewport">
+                <div id="chat-box">
+                    <div class="msg bot">
+                        Hello. I'm your healthcare assistant. How can I help you today?
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-input">
+                <div class="input-pill">
+                    <input type="text" id="user-input" placeholder="Ask about symptoms or wellness..." autocomplete="off">
+                    <button id="send-btn">➔</button>
+                </div>
+                <p class="disclaimer">AI responses are provided in points. Consult a doctor for emergencies.</p>
+            </div>
+        </main>
+    </div>
+
+    <div id="emergency-modal" class="modal hidden">
+        <div class="modal-content">
+            <button class="close-btn" onclick="toggleEmergency()">×</button>
+            <h3>🚑 Emergency Contacts</h3>
+            <div class="contact-card"><span>Ambulance</span> <strong>108 / 102</strong></div>
+            <div class="contact-card"><span>Police</span> <strong>100</strong></div>
+            <div class="contact-card"><span>BMC Help</span> <strong>1916</strong></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
